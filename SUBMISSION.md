@@ -4,6 +4,18 @@
 **Product:** **Keydrop** — Global Digital Storefront, Sub-Cent Micro-Publishing Marketplace & Protected Custom Commission Platform (Powered by Nervos Fiber Network)  
 **Stack:** Next.js 16.5.1 · React 19.3.1 · TypeScript · Tailwind CSS v4 · WebCrypto AES-256-GCM · `@ckb-ccc/ccc` (`@ckb-ccc/connector-react`) · Nervos CKB (`ckb` v0.210.0) & Fiber Network (`fnn` v0.10.1)
 
+### Submission Header & Team / Founder-Market Fit
+
+| Field | Details |
+| --- | --- |
+| **Team Name** | `[Fill before CKBoost submit]` |
+| **Members & Roles** | `[Fill before CKBoost submit — e.g., Full-Stack & Fiber Protocol Lead, Product/UX & Growth Lead]` |
+| **Founder-Market Fit** | `[Fill before CKBoost submit — brief background in emerging-market fintech, creator tools, or CKB/Lightning systems]` |
+| **Live Hosted Demo URL** | `[Fill before CKBoost submit — public Vercel URL running transparently badged Sandbox Mode + optional custom fnn RPC connect]` |
+| **GitHub Repository URL** | `[Fill before CKBoost submit]` |
+| **Video Demo URL (2m45s)** | `[Fill before CKBoost submit — follows DEMO_SCRIPT.md]` |
+| **AI Tooling Allowance (`$20` Claim)** | `[Fill before CKBoost submit — Yes/No + optional receipt/handle if claiming organizer $20 AI tooling reimbursement]` |
+
 ---
 
 ## 1. Project Summary & Value Proposition
@@ -60,9 +72,45 @@ Directly comparing legacy rails against **Keydrop's live featured catalog** veri
 
 *\*Stripe international cards add `+1.5%` and currency conversion adds `+1%–2%`; Stripe Billing adds `+0.7%`. Verified Fiber hub forwarding fee on our cluster is `tlc_fee_proportional_millionths: 1000` (`0.1%`), with `0` fee on direct 1-hop collaborator splits.*
 
+### Bottom-Up Market Sizing (TAM / SAM / SOM)
+
+All market estimates below are explicitly modeled bottom-up using conservative assumptions (distinct from inflated ad-sponsored creator economy figures):
+
+| Tier | Scope & Explicit Bottom-Up Assumptions | Annual GMV | Addressable Revenue (at 1.0% Blended Take Rate + Pro SaaS) |
+| --- | --- | --- | --- |
+| **TAM** | **Global Direct-to-Fan Digital Goods & Independent Commissions:** ~60M independent global digital creators (illustrators, writers, musicians, designers, indie researchers) averaging `~$1,500/yr` in direct digital downloads & commissions | **`~$90B / yr`** | **`~$900M+ / yr`** |
+| **SAM** | **Emerging-Market Cross-Border & Sub-Dollar Digital Commerce (SEA, Africa, LATAM):** ~15M active digital creators & freelancers across Indonesia, PH, VN, TH, MY, NG, KE, BR, MX blocked by Stripe availability, PayPal FX spreads, or `$0.50–$0.99` card floors, at `~$600/yr` addressable digital GMV | **`~$9.0B / yr`** | **`~$90M / yr`** |
+| **SOM (Year 3)** | **Indonesia & ASEAN Creator Beachhead (<0.2% of SAM):** `25,000` active selling creators across Jakarta, Bandung, Yogyakarta, Manila, HCMC, and KL averaging `$200/mo` (`$2,400/yr`) in micro-releases, serialized chapters, stems, and commissions | **`$60M / yr`** (`$5M / mo`) | **`~$885K ARR`** (`$480K` from 80% Managed LSP/SDK volume at 1.0% + `$405K` from 15% Pro Studio upgrade = `3,750` creators × `$9/mo` × `12`) |
+
 ---
 
-## 3. Product-Market Fit & Monetization Model
+## 3. User Validation (CKBoost Quest 1 Discovery Plan)
+
+> **Integrity Note:** We do not fabricate user quotes or fake traction metrics. Below are our existing behavioral proof points in Indonesia/SEA, our core testable discovery hypotheses, and our structured interview log to complete before final Dec 18 submission.
+
+### Observed Regional Proof Points
+1. **Validated Micro-Pricing Willingness in Indonesia:** Local platforms **KaryaKarsa**, **Trakteer**, and **Saweria** already demonstrate sustained grassroots buyer demand for `Rp 5,000–Rp 25,000` (`$0.30–$1.50`) chapters, art packs, and presets over QRIS/e-wallets — proving demand exists at sub-dollar price points when payment friction drops.
+2. **Verified Cross-Border Friction:** Stripe remains preview/invite-only in Indonesia and unsupported in the Philippines and Vietnam; Gumroad's published `10% + $0.50` + processing schedule mathematically destroys sub-`$2` margins (`79.6%` lost on `$1.20`); and PayPal's cross-border fees + FX spreads routinely extract `4%–7%+` alongside account-freeze anxiety.
+
+### Discovery Hypotheses Under Test
+- **H1 (Micro-Publishing Margin Unlock):** Indonesian webtoon/serial authors currently pricing bundles at `$3–$5` on global platforms will unlock higher conversion by offering Chapter 1 free and `$0.05–$0.15` impulse unlocks per chapter without a login wall.
+- **H2 (Collaborator Split Pain):** Independent SEA beatmakers, photographers, and illustrators lose hours monthly tracking collaborator payouts manually and will prefer automatic per-sale percentage splits with `$0` payout minimum.
+- **H3 (Commission Escrow Trust):** Freelancers taking cross-border commissions on X/Discord will adopt zero-fee Hold-Invoice escrow over PayPal Goods & Services to eliminate 180-day chargebacks and 21-day holds.
+- **H4 (Invisible Rail UX):** Everyday buyers will complete checkout comfortably when fiber plumbing is tucked cleanly inside *Verify Fair-Exchange Proof (Under the Hood)* and unlocked files save automatically to *My Library*.
+
+### Creator & Buyer Interview Log *(Record 3–5 Real Interviews Before Dec 18 Submit)*
+
+| # | Interviewee Role & City | Current Stack & Top Pain Point | Reaction to Live Keydrop Demo | Willingness to Use / Next Step | Date |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `[Fill before CKBoost submit — e.g., Indie Illustrator, Bandung]` | `[Record real answer]` | `[Record real answer]` | `[Record real answer]` | `[YYYY-MM-DD]` |
+| 2 | `[Fill before CKBoost submit — e.g., Serial Fiction / Komik Writer, Jakarta]` | `[Record real answer]` | `[Record real answer]` | `[Record real answer]` | `[YYYY-MM-DD]` |
+| 3 | `[Fill before CKBoost submit — e.g., Beatmaker / Audio Producer, Yogyakarta]` | `[Record real answer]` | `[Record real answer]` | `[Record real answer]` | `[YYYY-MM-DD]` |
+| 4 | `[Fill before CKBoost submit — e.g., Cross-Border Digital Buyer, Tokyo/SG/US]` | `[Record real answer]` | `[Record real answer]` | `[Record real answer]` | `[YYYY-MM-DD]` |
+| 5 | `[Optional — Freelance Commission Client or Community Curator]` | `[Record real answer]` | `[Record real answer]` | `[Record real answer]` | `[YYYY-MM-DD]` |
+
+---
+
+## 4. Product-Market Fit, Monetization & Unit Economics
 
 ### Why Creators Switch Immediately
 1. **Net-New Monetizable Inventory (Not Just Marginal Fee Savings):** Saving 2% on a `$50` course is incremental; unlocking profitable `$0.05` serialized chapters, `$0.30` modular synth stems, and automatic 3-way collaborator splits creates **brand-new revenue streams that literally cannot exist on Stripe or Gumroad**.
@@ -82,9 +130,35 @@ Keydrop keeps **core P2P selling at 0% platform fee** to maximize viral adoption
 
 **Unit Economics Scale Path:** At a `1%` blended take rate across Managed LSP + B2B paywall volume, `$10M/month` in regional + global micro-commerce GMV generates **`$1.2M ARR`** in high-margin routing/SDK fees before Pro Studio subscriptions — with zero chargeback reserves or merchant-acquiring losses.
 
+### Per-Creator Unit Economics Model (Target Steady-State)
+
+| Metric | Blended Active Creator (`$200/mo` GMV) | Studio Pro Creator Cohort (`$350/mo` GMV) | Key Drivers & Assumptions |
+| --- | --- | --- | --- |
+| **Monthly ARPU** | **`$2.95 / mo`** (`$35.40 / yr`) | **`$12.50 / mo`** (`$150.00 / yr`) | Blended: `$1.60` LSP (`80%` × `1%`) + `$1.35` SaaS (`15%` × `$9`); Pro: `$9.00` SaaS + `$3.50` LSP |
+| **Direct COGS / mo** | `~$0.45 / mo` | `~$1.75 / mo` | Encrypted vault storage/CDN + amortized LSP liquidity cost; **0% card acquiring or chargeback loss** |
+| **Gross Margin** | **`~84.7%`** (`$2.50 / mo` GP) | **`~86.0%`** (`$10.75 / mo` GP) | Pure software + non-custodial routing margin (target band `82%–88%`) |
+| **Blended CAC** | **`$4`** (viral/affiliate) – **`$12`** (community events) | **`$12`** (creator partnerships) | Every creator's storefront link + 5–15% instant affiliate split acquires new buyers & creators organically |
+| **LTV (18-mo avg life)** | **`$45.00`** | **`$193.50`** | Conservative `~5.5%` monthly creator churn (`18 months` average retention) |
+| **LTV / CAC** | **`3.8x` (paid) – `11.3x` (viral)** | **`16.1x`** | High capital efficiency without paid-ads dependency |
+| **CAC Payback** | **`1.6 – 4.8 months`** | **`~1.1 months`** | Fast cash-cycle recovery even on small micro-selling creators |
+
 ---
 
-## 4. User Acquisition & Go-To-Market (GTM) Strategy
+## 5. Defensibility, Moat & Non-Custodial Regulatory Posture
+
+### Non-Custodial Architecture & Regulatory Compliance
+1. **Zero Custody of User Funds:** Keydrop never holds buyer deposits in an omnibus bank or custodial crypto wallet, and never acts as a Merchant of Record taking possession of creator payouts. Payments flow peer-to-peer through Fiber Network HTLC channels (`buyer -> hub -> creator -> collaborator`), and Protected Custom Commissions lock liquidity exclusively inside off-chain **Fiber Hold Invoices** (`new_invoice` with `payment_hash` only) that Keydrop servers cannot unilaterally seize or redirect.
+2. **Reduced Licensing Surface + Regulated Local Off-Ramps:** Because Keydrop provides storefront software, client-side AES-256-GCM cryptography, and optional non-custodial Fiber LSP channel routing — rather than custodial fiat escrow — it avoids core money-transmitter custody traps. When fiat conversion (IDR/PHP/VND) is added in Phase 2, Keydrop integrates **licensed regional on/off-ramp partners** (e.g., Bappebti/OJK-regulated Indonesian exchanges and licensed ASEAN rails) rather than operating an unlicensed fiat gateway.
+3. **Content Abuse & Fraud Mitigation:** Plaintext files are never publicly indexable unencrypted, DMCA/takedown workflows can delist abusive `.keydrop.enc` blobs on Keydrop's storefront index while preserving P2P protocol openness, and buyers hold `(ciphertext, P, Fiber receipt)` as deterministic fraud proofs against corrupt deliveries.
+
+### Three-Layer Compounding Moat
+1. **Zero-CAC Viral Storefront & Affiliate-Split Flywheel:** Every shared `/drop/[id]` link markets Keydrop natively across X, WhatsApp, Instagram, and TikTok, while instant 5–15% Fiber affiliate splits incentivize curators and labels to drive recurring traffic instead of linking to static folders.
+2. **Creator Catalog + Buyer Library Switching Costs:** Creators accumulate multi-chapter serials, configured multi-party royalty graphs, and custom-domain storefronts, while buyers build a persistent **My Library** of unlocked releases — increasing retention on both sides of the marketplace.
+3. **Multi-Asset SEA Fiber Liquidity Routing:** Operating deeply balanced CKB, RGB++ `USDI`, and BTC Lightning `CCH` routing channels tuned for Southeast Asian micro-commerce corridors builds a compounding payment-success-rate and fee-efficiency advantage that traditional Web2 storefronts cannot replicate.
+
+---
+
+## 6. User Acquisition & Go-To-Market (GTM) Strategy
 
 ### Core Loop: Creator-Owned Zero-CAC Viral Distribution
 - **Share-Anywhere Storefront Links:** Every Keydrop release (`/drop/[id]`) has a 1-click **Copy Share Link** button built for **X/Twitter threads, WhatsApp Communities, Instagram Bio, TikTok pinned comments, and Discord servers** — every creator brings their own audience at `$0` CAC.
@@ -103,7 +177,7 @@ Keydrop keeps **core P2P selling at 0% platform fee** to maximize viral adoption
 
 ---
 
-## 5. Technical Breakdown: Fiber Network & CKB Integration
+## 7. Technical Breakdown: Fiber Network & CKB Integration
 
 Under the hood, Keydrop integrates directly with **Nervos CKB (`ckb` v0.210.0)** and **Fiber Network (`fnn` v0.10.1)** via a native Linux 4-node multi-hop testing cluster (`./scripts/fiber-local.sh start`):
 
@@ -141,7 +215,7 @@ Every RPC call was implemented and empirically validated directly against the li
 
 ---
 
-## 6. Explicit Transparency Statement (Live `fnn` vs. Sandbox Mode)
+## 8. Explicit Transparency Statement (Live `fnn` vs. Sandbox Mode)
 
 Keydrop maintains **100% transparency** between live Fiber infrastructure and hosted preview simulation:
 
@@ -155,7 +229,7 @@ Keydrop maintains **100% transparency** between live Fiber infrastructure and ho
 
 ---
 
-## 7. Post-Hackathon Roadmap (Months 1–12)
+## 9. Post-Hackathon Roadmap (Months 1–12)
 
 | Phase | Timeline | Key Milestones |
 | --- | --- | --- |

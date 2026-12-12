@@ -132,10 +132,12 @@ Measured end-to-end against our real 4-node `fnn` v0.10.1 + `ckb` v0.210.0 local
 Requires Linux (`x86_64` or `aarch64`), `curl`, `tar`, Node.js 20+, and `pnpm`. **Zero Docker required.**
 
 ```bash
-# 1. Install app dependencies
+# 1. Clone and install app dependencies
 pnpm install
 
 # 2. Boot local CKB v0.210.0 devnet + 4 real fnn v0.10.1 nodes + funded channels
+#    (On a fresh checkout, `start` automatically runs `setup` first to download
+#     portable ckb/fnn binaries and initialize devnet + node configs.)
 ./scripts/fiber-local.sh start
 
 # 3. Run the 4 live end-to-end Fiber verification tests (optional sanity check)
@@ -144,6 +146,8 @@ pnpm install
 # 4. Launch Keydrop (auto-detects live fnn nodes on 127.0.0.1:8227-8230)
 pnpm dev
 ```
+
+*(Prefer to download binaries and generate configs first without booting daemons? Run `./scripts/fiber-local.sh setup` followed by `./scripts/fiber-local.sh start`.)*
 
 Open `http://localhost:3000`. Keydrop automatically detects the live nodes and displays the emerald **`Fiber · Live`** pill in the header (click it anytime to inspect the live 4-node rail at `/network`).
 
@@ -180,14 +184,28 @@ When `127.0.0.1:8227–8230` (and custom `FIBER_*_RPC` env vars) are unreachable
                                                        RPC :8114 / P2P :8115
 ```
 
-Optional `.env.local` overrides for connecting to an external testnet/mainnet `fnn` node:
+---
+
+## Configuration (`.env.local`)
+
+Keydrop works out of the box with **zero environment variables required** (auto-detecting local `fnn` nodes on `127.0.0.1:8227–8230` and falling back cleanly to `Sandbox Mode` otherwise). To point at custom/remote `fnn` nodes, override currency, or customize vault storage, create `.env.local`:
 
 ```bash
+# Fiber Network JSON-RPC endpoints (fnn v0.10.1)
 FIBER_BUYER_RPC=http://127.0.0.1:8227
 FIBER_HUB_RPC=http://127.0.0.1:8228
 FIBER_CREATOR_RPC=http://127.0.0.1:8229
 FIBER_COLLABORATOR_RPC=http://127.0.0.1:8230
-FIBER_CURRENCY=Fibd   # Fibd (devnet) | Fibt (testnet) | Fibb (mainnet)
+
+# Fiber invoice currency prefix: Fibd (devnet) | Fibt (testnet) | Fibb (mainnet)
+FIBER_CURRENCY=Fibd
+
+# Execution mode: auto (default: live-fnn if reachable, else hosted-sandbox) | live-fnn | hosted-sandbox
+KEYDROP_FIBER_MODE=auto
+
+# Optional persistent directory for .keydrop.enc vaults & JSON store
+# (Defaults to ./.data locally, automatically falling back to /tmp/keydrop-data on read-only serverless hosts)
+KEYDROP_DATA_DIR=.data
 ```
 
 ---
@@ -244,6 +262,16 @@ keydrop/
 | `GET` | `/api/fiber/status` | Live 4-node topology, channel balances, active mode, recent RPC traces & receipts |
 | `POST` | `/api/fiber/config` | Configure runtime `forcedMode`, custom external `fnn` RPC URLs, or reset sandbox/catalog state |
 | `POST` | `/api/verify/decrypt` | Optional server-side `.keydrop.enc` commitment & decryption verification |
+
+---
+
+## Known Limitations (Hackathon MVP Scope)
+
+- **Server-Assisted Encryption in `/studio` MVP:** Uploaded files are currently encrypted with AES-256-GCM inside the Keydrop Next.js server so 1-click demos and per-purchase live key rotation work seamlessly; Phase 1 moves encryption strictly client-side in the creator's browser paired with non-custodial creator nodes.
+- **Devnet CKB Denomination & Reference USD Pricing:** Live settlement currently routes CKB shannons (`Fibd` on local devnet; `$0.01/CKB` reference display rate). Native price-stable **RGB++ `USDI`** channels are slated for Phase 2 once public stablecoin liquidity deepens.
+- **Serverless Sandbox Persistence (`/tmp`):** On stateless serverless hosts (e.g., Vercel), `.keydrop.enc` vaults and runtime state use ephemeral `/tmp/keydrop-data/`. Seeded releases use deterministic vault commitments so multi-instance cold starts stay 100% consistent, while newly uploaded user drops persist per-instance until backed by S3/R2 + Postgres in Phase 1.
+- **Single-Browser My Library (`localStorage`):** Unlocked receipts save locally in `localStorage` (`keydrop_library_v1`) to enable zero-login checkout; clearing browser storage clears the local library index (cross-device encrypted sync via CKB wallet signature is planned post-hackathon).
+- **Local Harness Platform Support:** `./scripts/fiber-local.sh` targets native Linux (`x86_64` / `aarch64`) without Docker. macOS and Windows evaluators can run `pnpm dev` immediately in `Sandbox Mode` or point `/network` at any remote Linux/testnet `fnn` v0.10.1 RPC endpoints.
 
 ---
 
