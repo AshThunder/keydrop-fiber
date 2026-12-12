@@ -243,21 +243,4 @@ export default async function HomePage() {
     </div>
   );
 }
-export default function HomePage() {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-canvas px-6 text-center">
-      <div className="rounded-xl border border-border-subtle bg-surface px-8 py-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-accent">
-          Keydrop Backend Online
-        </p>
-        <h1 className="mt-2 text-2xl font-semibold text-text-primary">
-          Zero-Trust Pay-to-Decrypt Commerce on Fiber Network
-        </h1>
-        <p className="mt-2 text-sm text-text-secondary">
-          UI storefront placeholder — owned by frontend.
-        </p>
-      </div>
-    </main>
-  );
-}
 

@@ -86,9 +86,9 @@ export default function CccWalletInner({
         style: {
           "--background": "#111317",
           "--divider": "rgba(255,255,255,0.08)",
-          "--btn-primary": "#10B981",
-          "--btn-primary-hover": "#059669",
-          "--btn-secondary": "#181B22",
+          "--btn-primary": "#181B22",
+          "--btn-primary-hover": "#232833",
+          "--btn-secondary": "#14171D",
           "--btn-secondary-hover": "#1F232D",
           "--icon-primary": "#F4F5F7",
           "--icon-secondary": "#A1A7B3",

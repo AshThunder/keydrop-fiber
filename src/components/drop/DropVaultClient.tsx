@@ -850,10 +850,10 @@ export function DropVaultClient({ drop }: { drop: Drop }) {
                 <div className="rounded-lg border border-border-subtle bg-canvas p-3.5">
                   <p className="font-mono text-[11px] text-text-muted">AES-256-GCM IV / AuthTag</p>
                   <p className="mt-1 truncate font-mono text-xs text-text-primary tabular-nums">
-                    IV: {baseVault.ivHex}
+                    IV: {activeUnlocked?.decryptResult.header.ivHex ?? activeHex?.parsed?.ivHex ?? baseVault.ivHex}
                   </p>
                   <p className="mt-0.5 truncate font-mono text-[11px] text-text-secondary tabular-nums">
-                    Tag: {truncateHex(baseVault.authTagHex, 12, 8)}
+                    Tag: {truncateHex(activeUnlocked?.decryptResult.header.authTagHex ?? activeHex?.parsed?.authTagHex ?? baseVault.authTagHex, 12, 8)}
                   </p>
                 </div>
               </div>
