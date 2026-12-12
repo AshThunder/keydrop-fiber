@@ -4,6 +4,8 @@
 
 Built for **"Show Me the Use Case: Fiber Network Product Hackathon"** (Nervos Community Catalyst / CKBoost, December 2026).
 
+**Live Hosted Demo (Sandbox Mode):** [https://keydrop-fiber.vercel.app](https://keydrop-fiber.vercel.app) · **GitHub:** [https://github.com/AshThunder/keydrop-fiber](https://github.com/AshThunder/keydrop-fiber)
+
 ---
 
 ## The Product: Gumroad + KaryaKarsa Without Stripe or 10% Fees
@@ -133,6 +135,8 @@ Requires Linux (`x86_64` or `aarch64`), `curl`, `tar`, Node.js 20+, and `pnpm`. 
 
 ```bash
 # 1. Clone and install app dependencies
+git clone https://github.com/AshThunder/keydrop-fiber.git
+cd keydrop-fiber
 pnpm install
 
 # 2. Boot local CKB v0.210.0 devnet + 4 real fnn v0.10.1 nodes + funded channels

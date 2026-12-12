@@ -11,8 +11,8 @@
 | **Team Name** | `[Fill before CKBoost submit]` |
 | **Members & Roles** | `[Fill before CKBoost submit — e.g., Full-Stack & Fiber Protocol Lead, Product/UX & Growth Lead]` |
 | **Founder-Market Fit** | `[Fill before CKBoost submit — brief background in emerging-market fintech, creator tools, or CKB/Lightning systems]` |
-| **Live Hosted Demo URL** | `[Fill before CKBoost submit — public Vercel URL running transparently badged Sandbox Mode + optional custom fnn RPC connect]` |
-| **GitHub Repository URL** | `[Fill before CKBoost submit]` |
+| **Live Hosted Demo URL** | [https://keydrop-fiber.vercel.app](https://keydrop-fiber.vercel.app) *(public transparently badged Sandbox Mode + runtime custom `fnn` RPC connect on `/network`)* |
+| **GitHub Repository URL** | [https://github.com/AshThunder/keydrop-fiber](https://github.com/AshThunder/keydrop-fiber) |
 | **Video Demo URL (2m45s)** | `[Fill before CKBoost submit — follows DEMO_SCRIPT.md]` |
 | **AI Tooling Allowance (`$20` Claim)** | `[Fill before CKBoost submit — Yes/No + optional receipt/handle if claiming organizer $20 AI tooling reimbursement]` |
 
