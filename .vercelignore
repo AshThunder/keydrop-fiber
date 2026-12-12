@@ -1,0 +1,9 @@
+# Exclude local devnet binaries, chain data, staging assets, and build caches from Vercel uploads
+infra/bin/
+infra/data/
+assets-gen/
+.data/
+.next/
+node_modules/
+*.log
+.DS_Store

@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# Next.js & Vercel
+/.next/
+/out/
+/.vercel
+
+# Runtime data, staging assets & encrypted vaults (auto-seeded on startup)
+/.data/
+/assets-gen/
+
+# Fiber local devnet binaries & chain state
+/infra/bin/
+/infra/data/
+
+# Env, logs & pids
+.env
+.env*.local
+*.log
+*.pid
+npm-debug.log*
+pnpm-debug.log*
+
+# TypeScript & OS
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
