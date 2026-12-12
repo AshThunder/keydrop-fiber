@@ -1,90 +1,87 @@
 # Keydrop — Video Demo Script (2 Minutes 45 Seconds)
 
-**Target Duration:** `2:45` (165 seconds) — crisp, high-signal walkthrough for Nervos/BlockDev technical judges and BRI Ventures / MDI Ventures business judges.
+**Target Duration:** `2:45` (165 seconds) — opens like a polished consumer product launch for VC & product judges (BRI Ventures, MDI Ventures, BlockDev), then peels back the live cryptographic & 4-node `fnn` v0.10.1 engine under the hood for technical Nervos judges.
 
 ### Pre-Recording Setup
-1. Start the real 4-node Fiber cluster: `./scripts/fiber-local.sh start` (verifies CKB v0.210.0 on `:8114` and 4 `fnn` v0.10.1 nodes on `:8227–8230`, all `ChannelReady`).
-2. Start Keydrop: `pnpm dev` and open `http://localhost:3000`. Confirm the navbar pill shows green **`LIVE FNN v0.10.1`**.
-3. Keep a clean terminal pane ready with `./scripts/fiber-local.sh status` and `./scripts/fiber-local.sh smoke-test` output.
-4. Keep desktop audio recording ON so the decrypted 24-bit stereo WAV stem plays audibly during the demo!
+1. Start the local test harness: `./scripts/fiber-local.sh start` (boots CKB v0.210.0 on `:8114` and 4 real `fnn` v0.10.1 nodes on `:8227–8230`, all `ChannelReady`).
+2. Start Keydrop (`pnpm dev` or production build on `http://localhost:3000`). Confirm the subtle header utility pill shows emerald **`Fiber · Live`**.
+3. Keep a clean terminal pane ready with `./scripts/fiber-local.sh smoke-test` output.
+4. Keep desktop audio capture ON so the decrypted 24-bit stereo WAV stem plays audibly during the demo!
 
 ---
 
 ## Shot-by-Shot Script
 
-### 0:00 – 0:20 | The Hook: Why Micro-Commerce Is Broken (20s)
+### 0:00 – 0:22 | The Consumer Hook: Global Storefront Without Stripe or 10% Fees (22s)
 
-- **On Screen (`/`):**
-  - Open on Keydrop's Storefront hero (`"Your Fiber receipt is the decryption key."`) with the emerald **`LIVE FNN v0.10.1`** badge visible in the single-line navbar.
-  - Scroll smoothly past the 5 real encrypted drops (`$0.05` serialized chapters, `$0.15` research dossier, `$0.30` audio stem, `$0.45` 35mm photo pack, `$1.20` brutalist poster kit) and pause 3 seconds on the unit-economics comparison strip.
+- **On Screen (`/` — Discover):**
+  - Open cleanly on Keydrop's consumer hero: **"Sell digital work worldwide. Paid in milliseconds."** with the clean consumer nav (`Discover`, `Sell`, `Commissions`, `Library`) and bottom metrics strip (`Instant Payout · ~300 ms` | `Micro-Pricing · From $0.05` | `Revenue Splits · Automatic`).
+  - Scroll smoothly across **Featured Releases** (`$0.05` serialized chapters, `$0.15` research dossier, `$0.30` audio stem, `$0.45` 35mm photo pack, `$1.20` brutalist poster kit) and pause 3 seconds on the Stripe vs. Gumroad vs. Keydrop creator-economics table.
 - **Voiceover:**
-  > "Try selling a five-cent webtoon chapter or a thirty-cent synth stem from Jakarta to a buyer in Tokyo. Stripe is invite-only in Indonesia and its thirty-cent floor makes sub-dollar commerce mathematically impossible. Gumroad eats nearly eighty percent of a dollar-twenty sale. Meet **Keydrop** — zero-trust, **Pay-to-Decrypt** digital commerce powered by **Nervos Fiber Network**."
+  > "Try selling a five-cent webtoon chapter or a thirty-cent synth stem from Jakarta to a buyer in Tokyo. Stripe is invite-only in Indonesia and its thirty-cent floor makes sub-dollar digital goods impossible. Gumroad takes nearly eighty percent of a dollar-twenty sale. Meet **Keydrop** — a global digital storefront and micro-publishing marketplace where creators keep ninety-nine-point-nine percent and get paid in milliseconds, powered invisibly by **Nervos Fiber Network**."
 
 ---
 
-### 0:20 – 0:55 | Showstopper: Pre-Payment Ciphertext + Live Multi-Hop `fnn` Settlement + Live Browser WAV Decryption (35s)
+### 0:22 – 1:00 | Effortless Buyer Unlock + 1-Click "Under the Hood" Cryptographic Proof (38s)
 
 - **On Screen (`/drop/obsidian-modular`):**
-  - Click **Obsidian Modular — 124 BPM Analog Bass & Perc Stem (`$0.30` / `30 CKB`)**, noting the 3-way split bar (**Nadia Kusuma 65% / Bima Ardi 25% / Void Signal Jakarta 10%**).
-  - **Pre-Purchase Zero-Trust Proof:** Click **"Inspect Raw Ciphertext Hex"** (and point to **"Download Encrypted `.keydrop.enc`"**) showing the `KDRP v1` 65-byte header, `AES-256-GCM` IV/AuthTag, and `paymentHash = SHA256(P)` *before spending a single Shannon*.
-  - **Invoice & Pay:** Click **"Pay & Decrypt via Fiber"** -> watch the real Bech32m `fibd1...` invoice settle across our live 4-node cluster (`Buyer :8227 -> Hub LSP :8228 -> Creator :8229`), the 4-stage cryptographic proof timeline tick emerald:
-    1. `HTLC Settled` (~300 ms, `0.1%` hub fee)
-    2. `Preimage Verified` (`SHA256(P) === header.paymentHash` verified in browser)
-    3. `Browser AES-256-GCM` (real `2,048,558 B` 24-bit WAV decrypted via WebCrypto!)
-    4. `Royalty Splits Settled` (collaborator & label settled in ~95 ms!)
-  - **Hit Play** on the newly unlocked HTML5 audio player so the 124 BPM analog bass & percussion loop plays for 4 seconds!
+  - Click **Obsidian Modular — 124 BPM Analog Bass & Perc Stem (`$0.30` / `30 CKB`)**. Show the clean Gumroad-grade product page and 3-way split breakdown (**Nadia Kusuma 65% / Bima Ardi 25% / Void Signal Jakarta 10%**).
+  - **Consumer Checkout Moment:** Click **"Buy & Unlock Now: $0.30"** -> in ~315 ms the real 24-bit stereo WAV unlocks directly in the browser, **"Saved to My Library"** appears, and **hit Play** on the HTML5 audio player so the 124 BPM bass & synth stem plays audibly for 4 seconds!
+  - **Peel Back the Engine (1 Click):** Click **"Verify Fair-Exchange Proof (Under the Hood)"** to expand the live cryptographic proof panel:
+    - Show the 4 live completed proof stages (`HTLC Settled`, `Preimage Verified` `SHA256(P) == H`, `Browser AES-256-GCM`, `Royalty Splits Settled`), plus point to **"Download Encrypted `.keydrop.enc`"** and **"Inspect Raw Ciphertext Hex"** proving buyers can verify the sealed file *before* paying!
+  - Click **`Library`** in the navbar to show the unlocked stem saved immediately in **My Library** (with direct `Open` & `Download`) alongside **Copy Share Link**.
 - **Voiceover:**
-  > "Here is how Keydrop turns Fiber's HTLC into a trustless storefront. Every file is encrypted with **AES-256-GCM** using a random 32-byte key `P`, whose `SHA-256` hash *is* the Fiber invoice's payment hash. Before paying anything, I can download or inspect the raw `.keydrop.enc` ciphertext and verify its committed hash. Now I pay this thirty-cent stem across our live four-node `fnn v0.10.1` cluster: Buyer routes through our LSP Hub to Creator. The moment the HTLC settles, Fiber returns preimage `P`, my browser verifies the hash and decrypts this real two-megabyte 24-bit WAV locally via WebCrypto — listen, it plays immediately — while the producer, sound designer, and label receive their three-way split automatically in under a hundred milliseconds."
+  > "For buyers, it feels as effortless as Bandcamp or Gumroad — no account, no credit card. I click **Buy & Unlock Now** on this thirty-cent synth stem from Yogyakarta. Three hundred milliseconds later, the real two-megabyte 24-bit WAV unlocks right in my browser — listen, it plays immediately — and saves straight to **My Library**. And if we open **Under the Hood**, here's the magic only Fiber makes possible: every file is AES-256 encrypted to a secret key `P` whose SHA-256 hash *is* the Fiber invoice's payment hash. Paying the invoice atomically delivers key `P` to my browser for local WebCrypto decryption, while the producer, sound designer, and label split their earnings automatically in under a hundred milliseconds."
 
 ---
 
-### 0:55 – 1:25 | Sub-Cent Micro-Publishing (`$0.05` Chapters) & Creator Studio (30s)
+### 1:00 – 1:28 | `$0.05` Serialized Micro-Publishing & Creator Studio (28s)
 
 - **On Screen (`/drop/signals-below-the-grid` -> `/studio`):**
-  - Open **Signals Below the Grid** (`Chapter 1: Static Under Sudirman` free -> click **Chapter 2: The Preimage Broker — `$0.05` / `5 CKB`**).
-  - Click **"Pay & Decrypt via Fiber"** -> ~317 ms live settlement -> Chapter 2 decrypts seamlessly inline via WebCrypto!
-  - Click **`Studio`** (`/studio`) in the navbar -> show drag-and-drop file upload (`<= 15 MB`), `$0.05 / $0.25 / $0.45 / $1.50` pricing presets with live Stripe-vs-Fiber savings, and the dynamic multi-party split builder (click **"Encrypt & Publish Drop"** if time permits or show the instant `.keydrop.enc` Vault Commitment & **"Open Live Vault"** CTA).
+  - Open **Signals Below the Grid** (`Chapter 1` free -> select **Chapter 2: The Preimage Broker — `$0.05`**).
+  - Click **"Unlock Chapter 2: $0.05"** -> ~315 ms live settlement -> Chapter 2 prose unlocks seamlessly inline without a subscription paywall.
+  - Click **`Sell`** (`/studio`) -> show **"Publish on Keydrop"**: drag-and-drop upload (`<= 15 MB`) or Markdown chapter editor, `$0.05 / $0.25 / $0.45 / $1.50` pricing presets with live Stripe-vs-Fiber take-home math, dynamic multi-party collaborator splits, and **"Publish Storefront Link"** -> **"Open Storefront Page"**.
 - **Voiceover:**
-  > "That unlocks business models cards can't touch — like five-cent pay-per-chapter fiction. Chapter One is free; one click pays five cents over Fiber and decrypts Chapter Two inline with zero subscription lock-in. In Creator Studio, any artist can drag in a file, configure multi-party splits, and mint a real AES-256 encrypted vault in seconds — zero platform fees, zero payout minimums."
+  > "Sub-cent fees unlock products cards can't touch — like five-cent pay-per-chapter fiction and webtoons. Chapter One is free; one click unlocks Chapter Two for five cents inline. And in **Sell**, any creator drags in a file, sets a price as low as five cents, splits revenue with collaborators, and publishes a shareable link in thirty seconds — zero platform fees, zero payout minimums."
 
 ---
 
-### 1:25 – 2:00 | Fiber Hold-Invoice Commission Escrow (`/commissions`) (35s)
+### 1:28 – 2:00 | Protected Custom Commissions (`/commissions`) (32s)
 
 - **On Screen (`/commissions`):**
-  - Open **Bespoke Analog Synth EP Cover Art (`$2.50` / `250 CKB`)**.
-  - **Step 1 (Buyer Lock):** Click **"Lock Funds in Hold Invoice"** -> show the live Hold Invoice created with **`payment_hash` ONLY** (no preimage!) and status flipping to **`HTLC Locked`** (`Inflight / Received`).
-  - **Step 2 (Creator Atomic Delivery):** Click **"Deliver Sample File & Settle (`settle_invoice`)"** -> Keydrop encrypts the 623 KB deliverable to `P`, fires `settle_invoice({ payment_hash, payment_preimage })`, atomically settles funds to Creator, and decrypts the artwork live in the buyer's browser!
-  - Briefly highlight **"Cancel & Refund (`cancel_invoice`)"** on the second seeded commission (*Fiber LSP Channel Liquidity Brief*), noting zero-fee instant HTLC release (`InvoiceCancelled`).
+  - Open **Protected Custom Commissions** -> **Bespoke Analog Synth EP Cover Art (`$2.50`)**.
+  - **Step 1 (Buyer Escrow):** Click **"Lock Funds in Escrow"** (`Hold Invoice`) -> funds lock safely in-flight without handing cash upfront or trusting Keydrop with custody.
+  - **Step 2 (Atomic Delivery):** Click **"Deliver Sample File & Get Paid"** (`settle_invoice`) -> creator encrypts and delivers the `623 KB` artwork, `settle_invoice` atomically pays the creator and releases the decryption key, and the finished cover art renders live in the buyer's browser!
+  - Briefly highlight **"Cancel & Refund Fully"** (`cancel_invoice`) on the second commission (*Fiber LSP Channel Liquidity Brief*), noting an instant zero-fee refund if cancelled before delivery.
 - **Voiceover:**
-  > "For custom freelance commissions — huge across Indonesia and Southeast Asia — Keydrop uses **Fiber Hold Invoices**. The creator issues an invoice containing only the payment hash, never the preimage. The buyer locks funds in an in-flight HTLC — Keydrop never custodies a single Shannon. Once finished, the creator encrypts the deliverable under `P` and calls `settle_invoice`: money flows to the creator and the decryption key releases to the buyer in one atomic step. Need to abort? `cancel_invoice` refunds the locked HTLC instantly with zero fee and zero on-chain gas."
+  > "For custom freelance commissions — huge across Southeast Asia — Keydrop offers **Protected Custom Commissions** powered by Fiber Hold Invoices. Buyers lock funds safely without trusting Keydrop with custody. The moment the creator delivers the finished file, payment and decryption unlock atomically in one step. Cancel before delivery? Funds return to the buyer instantly with zero fee and zero on-chain gas."
 
 ---
 
-### 2:00 – 2:25 | Live 4-Node `fnn` v0.10.1 Proof & Transparency Inspector (`/network`) (25s)
+### 2:00 – 2:25 | Live 4-Node `fnn` v0.10.1 Proof & Transparency (`/network`) (25s)
 
-- **On Screen (`/network` + brief terminal flash):**
-  - Click **`Network`** (`/network`) in the navbar.
-  - Show the live 4-node topology (`Buyer :8227 <-> Hub :8228 <-> Creator :8229 <-> Collaborator :8230`) with `ChannelReady` badges, shifted live CKB liquidity bars from the purchases just executed, recent receipts, and the raw `fnn` JSON-RPC wire trace (`new_invoice`, `send_payment`, `get_payment`, `build_router`, `settle_invoice`).
-  - Point to the **Transparency & Mode Switch Panel** (`auto` / `live-fnn` / `hosted-sandbox` + custom RPC fields).
-  - Quick 4-second cut to terminal showing `./scripts/fiber-local.sh smoke-test` passing all 4 live tests (`281 ms` 2-hop, `78 ms` split, `166 ms` hold-invoice settle, zero-fee cancel).
+- **On Screen (Click **`Fiber · Live`** pill -> `/network` + brief terminal flash):**
+  - Click the emerald **`Fiber · Live`** status pill in the navbar (or footer **Fiber Rail Inspector**) to open **Fiber Payment Rail & Transparency Inspector (`/network`)**.
+  - Show all four live `fnn v0.10.1` nodes (`Buyer :8227 <-> Hub :8228 <-> Creator :8229 <-> Collaborator :8230`), shifted CKB channel liquidity bars from the purchases just executed, settled receipts ledger, and raw JSON-RPC wire trace (`new_invoice`, `send_payment`, `get_payment`, `build_router`, `settle_invoice`).
+  - Point to the Transparency & Mode Switch panel (`Auto` / `Live Fiber` / `Sandbox Mode`), plus a 3-second cut to terminal showing `./scripts/fiber-local.sh smoke-test` passing live.
 - **Voiceover:**
-  > "And none of this is faked. In our Network Inspector you can see all four live `fnn v0.10.1` nodes on CKB devnet, real channel balances updating from the purchases we just made, and raw JSON-RPC traces — plus our one-command smoke test passing live in the terminal. When judges open our hosted preview link without local nodes, Keydrop transparently switches to a clearly badged Hosted Sandbox while keeping AES-256 encryption and browser WebCrypto decryption 100% real."
+  > "And every cent we just moved ran live. Clicking the live status pill opens the **Fiber Rail Inspector** showing all four real `fnn v0.10.1` nodes on CKB devnet, real channel balances shifting in real time, and raw JSON-RPC wire traces. On public hosted previews without local nodes, Keydrop transparently switches to a badged Sandbox Mode while keeping AES-256 encryption and browser WebCrypto decryption 100% real."
 
 ---
 
-### 2:25 – 2:45 | Regional Vision & Closing (20s)
+### 2:25 – 2:45 | Regional Scale Vision & Closing (20s)
 
 - **On Screen (`/`):**
-  - Return cleanly to the Keydrop Storefront hero and end on the title card / repo command (`./scripts/fiber-local.sh start && pnpm dev`).
+  - Return cleanly to Keydrop's Discover hero (`"Sell digital work worldwide. Paid in milliseconds."`) with `./scripts/fiber-local.sh start && pnpm dev` on the closing card.
 - **Voiceover:**
-  > "Starting with Indonesia and Southeast Asia's creator economy — and scaling to RGB++ USDI stablecoin channels and Bitcoin Lightning Cross-Chain Hub checkout — Keydrop lets anyone sell any digital file at any price, with instant splits, zero chargebacks, and cryptographic fairness. **Keydrop: Your Fiber receipt is the decryption key.** Spin up all four nodes locally in one command."
+  > "Starting with Indonesia and Southeast Asia's creator economy — and scaling to RGB++ USDI stablecoin channels and Bitcoin Lightning Cross-Chain Hub checkout — Keydrop lets any creator sell any digital file at any price, with instant splits, zero chargebacks, and zero platform gatekeepers. **Keydrop: Sell digital work worldwide. Paid in milliseconds.**"
 
 ---
 
 ## Recording Checklist
-- [ ] Navbar clearly shows green **`LIVE FNN v0.10.1`** badge (not `HOSTED SANDBOX`) during live run.
-- [ ] Decrypted 24-bit WAV audio loop (`obsidian-modular`) is clearly audible at `0:48`.
-- [ ] Pre-payment `.keydrop.enc` hex inspection (`paymentHash`) is shown *before* clicking Pay.
-- [ ] Live channel balance deltas + raw JSON-RPC wire traces are visible on `/network` at `2:05`.
-- [ ] Total runtime lands cleanly between `2:35` and `2:50`.
+- [ ] Header shows emerald **`Fiber · Live`** pill (not **`Sandbox Mode`**) during live run.
+- [ ] Opening 20 seconds feels unmistakably like a consumer creator marketplace (no jargon wall).
+- [ ] Decrypted 24-bit WAV audio loop (`obsidian-modular`) plays audibly at `0:38`.
+- [ ] Expand **Verify Fair-Exchange Proof (Under the Hood)** cleanly at `0:45` and open **My Library** drawer at `0:55`.
+- [ ] Show shifted live channel balances + JSON-RPC wire traces on `/network` at `2:05`.
+- [ ] Keep total runtime strictly between `2:35` and `2:50`.

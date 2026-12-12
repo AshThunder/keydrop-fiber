@@ -5,17 +5,16 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpenText,
-  FileLock,
   GitBranch,
-  LockSimple,
+  Lightning,
   MusicNotes,
+  Sparkle,
 } from "@phosphor-icons/react";
 import type { Drop } from "@/lib/types";
 import {
   CATEGORY_LABELS,
   cleanProse,
   cleanTitle,
-  formatBytes,
   formatCkb,
   formatUsd,
 } from "@/components/format";
@@ -63,15 +62,11 @@ function matchesTab(drop: Drop, tab: StorefrontTab): boolean {
   return true;
 }
 
-function getDropVaultSizeLabel(drop: Drop): string {
+function getConsumerDeliveryLabel(drop: Drop): string {
   if (drop.format === "serialized" && drop.chapters) {
-    const lockedCount = drop.chapters.filter((c) => !c.isFree).length;
-    return `${lockedCount} encrypted vaults`;
+    return `${drop.chapters.length} chapters · Instant unlock`;
   }
-  if (drop.vault) {
-    return `${formatBytes(drop.vault.ciphertextSize)} .keydrop.enc`;
-  }
-  return "Encrypted vault";
+  return "Instant unlock";
 }
 
 function DropCard({
@@ -91,7 +86,7 @@ function DropCard({
       href={`/drop/${drop.id}`}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface transition-all duration-200 hover:border-emerald-500/40 hover:bg-elevated/40 active:scale-[0.995]"
     >
-      {/* Clean unobstructed artwork frame (zero floating pills overlaid on image) */}
+      {/* Clean unobstructed artwork frame */}
       <div
         className={`relative w-full overflow-hidden bg-canvas ${
           featuredLayout ? "aspect-[16/9]" : "aspect-[16/10]"
@@ -105,7 +100,7 @@ function DropCard({
         />
       </div>
 
-      {/* Structured Swiss catalog plate beneath image */}
+      {/* Consumer catalog details */}
       <div className="flex flex-1 flex-col justify-between gap-4 border-t border-border-subtle p-5">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -115,7 +110,7 @@ function DropCard({
               ) : isAudio ? (
                 <MusicNotes size={14} className="text-emerald-400" />
               ) : (
-                <LockSimple size={14} className="text-emerald-400" />
+                <Sparkle size={14} className="text-emerald-400" />
               )}
               <span>{CATEGORY_LABELS[drop.category]}</span>
             </span>
@@ -123,7 +118,7 @@ function DropCard({
             <span className="inline-flex items-center gap-1 font-mono text-xs text-text-secondary">
               <GitBranch size={13} className="text-text-muted" />
               <span>
-                {splitCount > 1 ? `${splitCount}-way split` : "Direct payout"}
+                {splitCount > 1 ? `${splitCount}-Way Split` : "Direct Payout"}
               </span>
             </span>
           </div>
@@ -149,21 +144,21 @@ function DropCard({
               </span>
               <span className="ml-2 font-mono text-xs text-text-secondary tabular-nums">
                 {formatCkb(drop.priceCkb)}
-                {isSerialized ? " / chapter" : ""}
+                {isSerialized ? " / ch" : ""}
               </span>
             </div>
 
             <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 transition-transform group-hover:translate-x-0.5">
-              <span>Inspect Vault</span>
+              <span>View Release</span>
               <ArrowRight size={14} />
             </span>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-text-muted">
             <span className="truncate">{drop.creatorName}</span>
-            <span className="inline-flex items-center gap-1.5 tabular-nums">
-              <FileLock size={13} className="shrink-0 text-text-muted" />
-              <span>{getDropVaultSizeLabel(drop)}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Lightning size={13} className="shrink-0 text-emerald-400" />
+              <span>{getConsumerDeliveryLabel(drop)}</span>
             </span>
           </div>
         </div>
@@ -178,7 +173,6 @@ export function StorefrontClient({ initialDrops }: { initialDrops: Drop[] }) {
   const filteredDrops = useMemo(() => {
     const matches = initialDrops.filter((drop) => matchesTab(drop, activeTab));
     if (activeTab === "all") {
-      // Spotlight Jakarta After Rain + Signals Below the Grid ($0.05 serial) on top row
       const spotlightOrder = [
         "jakarta-after-rain",
         "signals-below-the-grid",
@@ -204,20 +198,19 @@ export function StorefrontClient({ initialDrops }: { initialDrops: Drop[] }) {
 
   return (
     <section id="drops" className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8">
-      {/* Stacked section header (no split-header anti-pattern) */}
       <div className="max-w-2xl">
         <h2 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
-          Encrypted Drops
+          Featured Releases
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-          Every release below is stored as a public AES-256-GCM ciphertext file. Download the sealed vault first, then settle its Fiber invoice to decrypt locally.
+          Independent art packs, audio stems, reports, and $0.05 serialized chapters from creators worldwide. Buy without an account or credit card.
         </p>
       </div>
 
       {/* Category Filter Tabs */}
       <div
         role="tablist"
-        aria-label="Filter encrypted drops by category"
+        aria-label="Filter releases by category"
         className="mt-6 flex flex-wrap items-center gap-2"
       >
         {TABS.map((tab) => {
@@ -250,13 +243,13 @@ export function StorefrontClient({ initialDrops }: { initialDrops: Drop[] }) {
             No community releases published in this category yet.
           </p>
           <p className="mt-2 text-sm text-text-secondary">
-            Encrypt any image, audio file, or Markdown essay in the Creator Studio to publish a live vault here.
+            Upload any image, audio stem, guide, or chapter in the Seller Studio to publish a live storefront link.
           </p>
           <Link
             href="/studio"
             className="mt-5 inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
           >
-            <span>Drop a File</span>
+            <span>Start Selling</span>
             <ArrowRight size={16} />
           </Link>
         </div>

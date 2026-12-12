@@ -16,13 +16,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Keydrop: Zero-Trust Pay-to-Decrypt Commerce on Fiber Network",
+  title: "Keydrop: Global Digital Storefront & Micro-Publishing Marketplace",
   description:
-    "Download encrypted digital goods first. Pay a Nervos CKB Fiber Network invoice to atomically receive the AES-256-GCM decryption key via HTLC preimage, with sub-cent pricing and instant multi-hop creator splits.",
+    "Sell art packs, audio stems, research guides, and $0.05 chapters worldwide without Stripe or 10% platform fees. Instant buyer unlock and automatic collaborator payouts powered by Nervos CKB Fiber Network.",
   openGraph: {
-    title: "Keydrop: Pay-to-Decrypt Digital Commerce on Fiber Network",
+    title: "Keydrop: Sell Digital Work Worldwide. Paid in Milliseconds.",
     description:
-      "Atomic AES-256-GCM key delivery via Nervos CKB Fiber HTLC preimages. Sub-cent micro-publishing, instant multi-party royalty splits, and Hold-Invoice commissions.",
+      "Consumer digital marketplace for emerging-market creators. Sub-cent micro-publishing, automatic multi-party revenue splits, and protected custom commissions.",
     type: "website",
   },
 };

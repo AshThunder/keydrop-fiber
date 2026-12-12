@@ -7,21 +7,21 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-medium text-text-primary">Keydrop</p>
           <p className="mt-1 text-sm text-text-secondary">
-            Zero-trust pay-to-decrypt digital commerce built on Nervos CKB Fiber Network.
+            Global digital storefront for independent creators, settled on Nervos CKB Fiber Network.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-6 text-sm text-text-secondary">
           <Link href="/" className="transition-colors hover:text-text-primary">
-            Explore
+            Discover
           </Link>
           <Link href="/studio" className="transition-colors hover:text-text-primary">
-            Studio
+            Sell
           </Link>
           <Link href="/commissions" className="transition-colors hover:text-text-primary">
             Commissions
           </Link>
           <Link href="/network" className="transition-colors hover:text-text-primary">
-            Network
+            Fiber Rail Inspector
           </Link>
         </div>
       </div>

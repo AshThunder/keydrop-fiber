@@ -309,10 +309,10 @@ export function CreatorStudioClient() {
       {/* Stacked Page Header */}
       <div className="max-w-2xl">
         <h1 className="text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl">
-          Creator Studio
+          Publish on Keydrop
         </h1>
         <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-          Encrypt any file or Markdown publication into an AES-256-GCM .keydrop.enc vault, bind sub-cent Fiber pricing, and configure instant multi-party royalty splits.
+          Upload a file or write a chapter, price it as low as $0.05, and automatically split every sale with collaborators worldwide.
         </p>
       </div>
 
@@ -324,10 +324,10 @@ export function CreatorStudioClient() {
               <CheckCircle size={24} weight="fill" className="mt-0.5 shrink-0 text-emerald-400" />
               <div>
                 <h2 className="text-lg font-semibold text-text-primary">
-                  Vault Encrypted &amp; Published: {cleanTitle(createdDrop.title)}
+                  Published &amp; Ready to Sell: {cleanTitle(createdDrop.title)}
                 </h2>
                 <p className="mt-1 text-sm text-text-secondary">
-                  Your file is sealed in a verifiable KDRP v1 ciphertext container and live on the storefront.
+                  Your storefront page is live and sealed for instant buyer unlock. Share the link anywhere to start getting paid.
                 </p>
               </div>
             </div>
@@ -346,7 +346,7 @@ export function CreatorStudioClient() {
                 href={`/drop/${createdDrop.id}`}
                 className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 active:scale-[0.98]"
               >
-                <span>Open Live Vault</span>
+                <span>Open Storefront Page</span>
                 <ArrowRight size={14} weight="bold" />
               </Link>
             </div>
@@ -391,7 +391,7 @@ export function CreatorStudioClient() {
           <div className="rounded-xl border border-border-subtle bg-surface p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-base font-semibold text-text-primary">
-                1. Encrypted Asset Payload
+                1. Upload your file or write a chapter
               </h2>
               <div
                 role="tablist"
@@ -681,7 +681,7 @@ export function CreatorStudioClient() {
           {/* Pricing & Live Stripe vs Fiber Math */}
           <div className="rounded-xl border border-border-subtle bg-surface p-6">
             <h2 className="text-base font-semibold text-text-primary">
-              3. Pricing &amp; Unit Economics
+              3. Set your price (even $0.05)
             </h2>
 
             <div className="mt-4 flex flex-col gap-2">
@@ -787,7 +787,7 @@ export function CreatorStudioClient() {
               <div className="flex items-center gap-2">
                 <GitBranch size={17} className="text-emerald-400" />
                 <h2 className="text-base font-semibold text-text-primary">
-                  4. Multi-Party Revenue Splits
+                  4. Split earnings with collaborators
                 </h2>
               </div>
               <span
@@ -929,8 +929,8 @@ export function CreatorStudioClient() {
               <LockSimple size={17} weight="bold" />
               <span>
                 {submitting
-                  ? "Encrypting .keydrop.enc Vault..."
-                  : "Encrypt & Publish Drop"}
+                  ? "Publishing Storefront Link..."
+                  : "Publish Storefront Link"}
               </span>
             </button>
           </div>

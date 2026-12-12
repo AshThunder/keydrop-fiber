@@ -3,16 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { List, Wallet, X } from "@phosphor-icons/react";
+import { Books, List, Wallet, X } from "@phosphor-icons/react";
 import { useKeydropWallet } from "@/components/wallet/CccWalletProvider";
+import { useLibrary } from "@/components/library/LibraryContext";
 import { useFiberMode } from "./FiberModeContext";
 import { truncateHex } from "@/components/format";
 
 const NAV_LINKS = [
-  { href: "/", label: "Explore" },
-  { href: "/studio", label: "Studio" },
+  { href: "/", label: "Discover" },
+  { href: "/studio", label: "Sell" },
   { href: "/commissions", label: "Commissions" },
-  { href: "/network", label: "Network" },
 ] as const;
 
 function KeydropMark() {
@@ -43,8 +43,9 @@ function KeydropMark() {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { mode, fnnVersion, loading } = useFiberMode();
+  const { mode, loading } = useFiberMode();
   const wallet = useKeydropWallet();
+  const library = useLibrary();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isLive = mode === "live-fnn";
@@ -66,7 +67,7 @@ export function SiteHeader() {
           <span className="text-base font-semibold tracking-tight">Keydrop</span>
         </Link>
 
-        {/* Primary Desktop Navigation */}
+        {/* Primary Consumer Navigation (3 consumer links + My Library button) */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((item) => {
             const active =
@@ -87,13 +88,27 @@ export function SiteHeader() {
               </Link>
             );
           })}
+
+          <button
+            type="button"
+            onClick={library.openDrawer}
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
+          >
+            <Books size={16} />
+            <span>Library</span>
+            {library.items.length > 0 ? (
+              <span className="rounded-full bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 tabular-nums">
+                {library.items.length}
+              </span>
+            ) : null}
+          </button>
         </nav>
 
-        {/* Right Controls: Live Mode Pill + Real CKB Wallet Connect */}
+        {/* Right Utility Controls: Subtle Payment Rail Status Pill + CKB Wallet Connect */}
         <div className="flex shrink-0 items-center gap-2.5">
           <Link
             href="/network"
-            title="Inspect live Fiber Network nodes and switch execution mode"
+            title="Inspect live Fiber payment rails and switch execution mode"
             className={`hidden items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-xs font-medium transition-colors sm:inline-flex ${
               isLive
                 ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/15"
@@ -110,13 +125,13 @@ export function SiteHeader() {
                     : "bg-amber-400"
               }`}
             />
-            <span>{isLive ? `LIVE FNN ${fnnVersion}` : "HOSTED SANDBOX"}</span>
+            <span>{isLive ? "Fiber · Live" : "Sandbox Mode"}</span>
           </Link>
 
           <button
             type="button"
             onClick={() => wallet.open()}
-            className={`inline-flex items-center gap-2 whitespace-nowrap rounded-lg border px-3.5 py-2 text-sm font-medium transition-all active:scale-[0.98] ${
+            className={`inline-flex items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-xs font-medium transition-all active:scale-[0.98] sm:px-3.5 sm:text-sm ${
               wallet.connected
                 ? "border-emerald-500/40 bg-emerald-500/10 font-mono text-emerald-200 hover:bg-emerald-500/20"
                 : "border-border-strong bg-surface text-text-primary hover:bg-elevated"
@@ -162,6 +177,25 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                library.openDrawer();
+              }}
+              className="flex items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium text-text-secondary hover:bg-elevated/60 hover:text-text-primary"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Books size={16} />
+                <span>My Library</span>
+              </span>
+              {library.items.length > 0 ? (
+                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-xs text-emerald-300 tabular-nums">
+                  {library.items.length}
+                </span>
+              ) : null}
+            </button>
           </nav>
           <div className="mt-3 border-t border-border-subtle pt-3">
             <Link
@@ -177,7 +211,7 @@ export function SiteHeader() {
                 aria-hidden="true"
                 className={`h-2 w-2 rounded-full ${isLive ? "bg-emerald-400" : "bg-amber-400"}`}
               />
-              <span>{isLive ? `LIVE FNN ${fnnVersion}` : "HOSTED SANDBOX"}</span>
+              <span>{isLive ? "Fiber · Live" : "Sandbox Mode"}</span>
             </Link>
           </div>
         </div>

@@ -295,10 +295,10 @@ export function NetworkInspectorClient({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
           <h1 className="text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl">
-            Live Fiber Network &amp; Transparency Inspector
+            Fiber Payment Rail &amp; Transparency Inspector
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-            Real-time 4-node multi-hop channel topology, liquidity balances, JSON-RPC wire traces, and explicit execution-mode controls.
+            Under-the-hood view of the 4-node Nervos CKB Fiber channels powering Keydrop&apos;s sub-cent payouts, live JSON-RPC wire traces, and execution-mode controls.
           </p>
         </div>
 

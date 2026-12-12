@@ -49,22 +49,26 @@ interface DecryptedDeliverable {
 
 const STATUS_META: Record<
   CommissionStatus,
-  { label: string; tone: string }
+  { label: string; protocol: string; tone: string }
 > = {
   open: {
-    label: "Open Brief",
+    label: "Open Request",
+    protocol: "Ready for Hold Invoice",
     tone: "border-border-strong bg-elevated text-text-secondary",
   },
   htlc_locked: {
-    label: "HTLC Locked (Inflight)",
+    label: "Funds Protected in Escrow",
+    protocol: "HTLC Locked",
     tone: "border-amber-500/40 bg-amber-500/10 text-amber-300",
   },
   delivered_settled: {
-    label: "Delivered & Settled",
+    label: "Delivered & Paid",
+    protocol: "settle_invoice",
     tone: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
   },
   cancelled: {
     label: "Cancelled & Refunded",
+    protocol: "cancel_invoice",
     tone: "border-rose-500/40 bg-rose-500/10 text-rose-300",
   },
 };
@@ -322,10 +326,10 @@ export function CommissionsClient({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
           <h1 className="text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl">
-            Custom Commission Escrow Desk
+            Protected Custom Commissions
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">
-            Zero-trust creative escrow powered by Fiber Hold Invoices. Buyers lock CKB in-flight using only a SHA-256 hash; creators settle atomically upon encrypted delivery, or cancel for an instant zero-gas refund.
+            Lock funds safely until delivery. The creator gets paid the instant they deliver your file, or cancel before delivery for a full zero-fee refund.
           </p>
         </div>
 
@@ -339,24 +343,39 @@ export function CommissionsClient({
         </button>
       </div>
 
-      {/* Hold-Invoice Protocol Legend */}
+      {/* Consumer Escrow Steps (with subtle protocol badges) */}
       <div className="mt-8 grid grid-cols-1 gap-4 rounded-xl border border-border-subtle bg-surface p-5 md:grid-cols-3">
         <div>
-          <p className="font-mono text-xs text-emerald-400">Step 1: Lock HTLC</p>
+          <p className="text-xs font-semibold text-emerald-400">
+            Step 1: Lock Funds Safely
+          </p>
           <p className="mt-1 text-xs leading-relaxed text-text-secondary">
-            Creator commits H = SHA256(P) without revealing P. Buyer locks funds in-flight without giving seller custody.
+            Buyer reserves the commission budget in non-custodial escrow. Funds stay protected until the finished work arrives.
+          </p>
+          <p className="mt-2 font-mono text-[10px] text-text-muted">
+            Rail: Fiber Hold Invoice
           </p>
         </div>
         <div>
-          <p className="font-mono text-xs text-emerald-400">Step 2A: Deliver &amp; Settle</p>
+          <p className="text-xs font-semibold text-emerald-400">
+            Step 2A: Creator Delivers &amp; Gets Paid
+          </p>
           <p className="mt-1 text-xs leading-relaxed text-text-secondary">
-            Creator encrypts finished work with P and invokes settle_invoice(H, P), swapping funds for the decryption key atomically.
+            Uploading the final deliverable releases payment to the creator and unlocks the file in the buyer&apos;s browser atomically.
+          </p>
+          <p className="mt-2 font-mono text-[10px] text-text-muted">
+            Rail: settle_invoice(H, P)
           </p>
         </div>
         <div>
-          <p className="font-mono text-xs text-emerald-400">Step 2B: Cancel &amp; Refund</p>
+          <p className="text-xs font-semibold text-emerald-400">
+            Step 2B: Cancel for Full Refund
+          </p>
           <p className="mt-1 text-xs leading-relaxed text-text-secondary">
-            Calling cancel_invoice(H) releases the inflight HTLC straight back to the buyer channel with zero L1 gas.
+            Need to call off the commission before delivery? Cancel cleanly to return 100% of locked funds with zero fee.
+          </p>
+          <p className="mt-2 font-mono text-[10px] text-text-muted">
+            Rail: cancel_invoice(H)
           </p>
         </div>
       </div>
@@ -396,6 +415,10 @@ export function CommissionsClient({
                         <Prohibit size={13} />
                       )}
                       <span>{statusMeta.label}</span>
+                    </span>
+
+                    <span className="rounded-full border border-border-subtle bg-canvas px-2 py-0.5 font-mono text-[11px] text-text-muted">
+                      {statusMeta.protocol}
                     </span>
 
                     <span className="font-mono text-xs text-text-muted">
@@ -533,8 +556,8 @@ export function CommissionsClient({
                     <LockSimple size={16} weight="bold" />
                     <span>
                       {busy === "locking"
-                        ? "Locking Hold Invoice HTLC..."
-                        : "Lock Funds in Hold Invoice"}
+                        ? "Protecting Funds in Escrow..."
+                        : "Lock Funds in Escrow"}
                     </span>
                   </button>
 
@@ -617,10 +640,10 @@ export function CommissionsClient({
                   <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                     <div className="rounded-xl border border-border-subtle bg-canvas p-4 lg:col-span-8">
                       <p className="text-sm font-semibold text-text-primary">
-                        Creator Action: Encrypt Deliverable &amp; Settle Hold Invoice
+                        Creator Action: Upload Final File &amp; Get Paid Instantly
                       </p>
                       <p className="mt-1 text-xs text-text-secondary">
-                        Attach a custom file below or click Deliver Sample File to encrypt to the locked hash and execute settle_invoice(H, P).
+                        Attach your custom deliverable below or click Deliver Sample File to release payment and unlock the file for the buyer.
                       </p>
 
                       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -683,12 +706,12 @@ export function CommissionsClient({
                           <ShieldCheck size={17} weight="bold" />
                           <span>
                             {busy === "delivering"
-                              ? "Encrypting & Executing settle_invoice..."
+                              ? "Delivering & Releasing Payout..."
                               : busy === "decrypting"
-                                ? "Decrypting Deliverable via WebCrypto..."
+                                ? "Unlocking Deliverable..."
                                 : customFileById[comm.id]
-                                  ? "Deliver File & Settle (settle_invoice)"
-                                  : "Deliver Sample File & Settle (settle_invoice)"}
+                                  ? "Deliver File & Get Paid"
+                                  : "Deliver Sample File & Get Paid"}
                           </span>
                         </button>
                       </div>
@@ -713,8 +736,8 @@ export function CommissionsClient({
                         <Prohibit size={15} />
                         <span>
                           {busy === "cancelling"
-                            ? "Executing cancel_invoice..."
-                            : "Cancel & Refund (cancel_invoice)"}
+                            ? "Processing Zero-Fee Refund..."
+                            : "Cancel & Refund Fully"}
                         </span>
                       </button>
                     </div>
